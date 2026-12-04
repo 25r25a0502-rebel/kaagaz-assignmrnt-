@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f7f2e8;
+  --paper-deep: #efe6d6;
+  --ink: #1e2421;
+  --forest: #173f35;
+  --muted: #6e685d;
+  --line: #d8cebc;
+  --clay: #a96848;
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #173f35;
+  color: #fffbf3;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+summary {
+  outline-color: var(--forest);
+}
+
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* A very quiet paper tooth. */
+.paper-texture {
+  position: relative;
+  isolation: isolate;
+}
+.paper-texture::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-forest;
+  }
+
+  .display {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-6 py-3 text-[14px] font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: 2px;
+    min-height: 46px;
+  }
+
+  .btn-primary {
+    @apply btn border-forest bg-forest text-cream hover:bg-forest-soft hover:border-forest-soft;
+  }
+
+  .btn-outline {
+    @apply btn border-forest/35 bg-transparent text-forest hover:border-forest hover:bg-forest/[0.04];
+  }
+
+  .btn-ghost {
+    @apply btn border-transparent bg-transparent px-3 text-forest hover:bg-forest/[0.05];
+  }
+
+  .btn-ink {
+    @apply btn border-ink bg-ink text-cream hover:bg-forest hover:border-forest;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/80;
+  }
+
+  .field {
+    @apply w-full border border-line bg-cream px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/55 transition-colors;
+    border-radius: 2px;
+    min-height: 48px;
+  }
+  .field:hover {
+    border-color: #bfb29c;
+  }
+  .field:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 1px var(--forest);
+    outline: none;
+  }
+  .field[aria-invalid='true'] {
+    border-color: #a33b2e;
+    box-shadow: 0 0 0 1px #a33b2e;
+  }
+  .field-error {
+    @apply mt-1.5 text-[12px] leading-snug text-[#8f3226];
+  }
+  .hint {
+    @apply text-[12.5px] leading-relaxed text-muted;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .card {
+    @apply border border-line bg-cream;
+    border-radius: 3px;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 border border-line px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-muted;
+    border-radius: 999px;
+  }
+
+  .prose-copy p + p {
+    @apply mt-4;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--forest);
+  color: #fffbf3;
+  padding: 12px 18px;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Subtle entrance for the hero only — no scroll effects. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.55s ease-out both;
+}
+.rise-late {
+  animation: rise 0.55s 0.12s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .rise-late {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

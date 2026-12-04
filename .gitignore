@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+data/orders.json
+data/users.json
+data/*.tmp
+.vercel
+AGENTS.md
+.DS_Store
